@@ -20,7 +20,13 @@ def login(email: str = Form(...), senha: str = Form(...)):
     usuario = buscar_usuario(email, senha)
     if usuario:
         return RedirectResponse(url="/frontend/destinos.html", status_code=303)
-    return {"mensagem": "E-mail ou senha inválidos."}
+    return HTMLResponse(
+    """
+    <h2>E-mail ou senha inválidos.</h2>
+    <a href="/frontend/index.html">Voltar ao início</a>
+    """,
+    status_code=401
+)
 @app.post("/cadastro")
 def cadastro(
     email: str = Form(...),
