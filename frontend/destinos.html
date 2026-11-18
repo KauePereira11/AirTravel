@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="/frontend/style.css" />
+    <link rel="stylesheet" href="/frontnd/imagensstyle.css" />
 
     <title>Air Travel - Destinos</title>
   </head>
@@ -14,7 +14,7 @@
       <h1>✈ AIR TRAVEL | Sua viagem começa aqui!</h1>
 
       <nav>
-        <a href="/frontend/index.html">Início</a>
+        <a href="/frontnd/imagensindex.html">Início</a>
         <a href="#">Passagens</a>
         <a href="#">Pacotes</a>
       </nav>
@@ -29,7 +29,7 @@
           {% for codigo, destino in destinos.items() %}
           <a href="/destino.html?destino={{ codigo }}" class="card-destino">
             <img
-              src="/frontend/{{ destino.imagem }}"
+              src="/frontnd/imagens{{ destino.imagem }}"
               alt="{{ destino.nome }}"
             />
 
@@ -52,7 +52,7 @@
         </div>
 
         <div class="footer-links">
-          <a href="/frontend/index.html">Início</a>
+          <a href="/frontnd/imagensindex.html">Início</a>
           <a href="#">Passagens</a>
           <a href="#">Pacotes</a>
         </div>

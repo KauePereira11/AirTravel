@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/frontend/style.css" />
+    <link rel="stylesheet" href="/frontnd/imagensstyle.css" />
     <title>Air Travel - {{ destino.nome }}</title>
   </head>
 
@@ -12,7 +12,7 @@
       <h1>✈ AIR TRAVEL | Sua viagem começa aqui!</h1>
 
       <nav>
-        <a href="/frontend/index.html">Início</a>
+        <a href="/frontnd/imagensindex.html">Início</a>
         <a href="#">Passagens</a>
         <a href="#">Pacotes</a>
       </nav>
@@ -29,7 +29,10 @@
         </div>
 
         <div class="destino-imagem">
-          <img src="/frontend/{{ destino.imagem }}" alt="{{ destino.nome }}" />
+          <img
+            src="/frontnd/imagens{{ destino.imagem }}"
+            alt="{{ destino.nome }}"
+          />
         </div>
 
         <section class="secao-atracoes">
@@ -65,7 +68,7 @@
             Comprar passagem
           </a>
 
-          <a href="/frontend/destinos.html" class="botao-voltar">
+          <a href="/frontnd/imagensdestinos.html" class="botao-voltar">
             ← Voltar aos destinos
           </a>
         </div>
