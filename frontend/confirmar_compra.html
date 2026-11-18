@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/frontend/style.css" />
+    <title>Confirmar compra - AirTravel</title>
+  </head>
+  <body>
+    <header>
+      <h1>✈ AIR TRAVEL | Sua viagem começa aqui!</h1>
+      <nav>
+        <a href="/frontend/index.html">Início</a>
+        <a href="/frontend/destinos.html">Destinos</a>
+        <a href="/frontend/compra.html">Passagens</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="resultados-voos">
+        <h2>Resumo da sua passagem</h2>
+
+        <div class="resumo-busca">
+          <p><strong>Companhia:</strong> {{ voo.companhia }}</p>
+          <p><strong>Origem:</strong> {{ voo.origem }}</p>
+          <p><strong>Destino:</strong> {{ voo.destino }}</p>
+          <p><strong>Horário:</strong> {{ voo.horario }}</p>
+          <p><strong>Ida:</strong> {{ voo.ida }}</p>
+          <p><strong>Volta:</strong> {{ voo.volta }}</p>
+          <p><strong>Classe:</strong> {{ voo.classe }}</p>
+          <p><strong>Passageiros:</strong> {{ voo.passageiros }}</p>
+          <p><strong>Preço:</strong> {{ voo.preco }}</p>
+        </div>
+
+        <a href="/frontend/compra.html">Cancelar e voltar</a>
+      </section>
+    </main>
+  </body>
+</html>
