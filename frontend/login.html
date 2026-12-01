@@ -1,84 +1,67 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/frontnd/imagensstyle.css" />
-    <title>Air Travel - Login</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="/frontend/style.css" />
+    <title>AirTravel | Login</title>
   </head>
   <body>
-    <header>
-      <h1>✈ AIR TRAVEL | Sua viagem começa aqui!</h1>
-      <nav>
-        <a href="/frontnd/imagensindex.html">Início</a>
-        <a href="/frontnd/imagensdestinos.html">Destinos</a>
-        <a href="/frontnd/imagenscompra.html">Passagens</a>
-        <a href="#">Pacotes</a>
-      </nav>
-    </header>
-
-    <main>
-      <section class="login">
-        <div class="titulo-login">
-          <h2>Entrar na sua conta</h2>
-          <p>Acesse sua conta para continuar sua viagem.</p>
-        </div>
-
-        <form class="formulario-login" action="/login" method="post">
-          <div class="campo">
-            <label for="email">E-mail</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="Digite seu e-mail"
-              required
-            />
-          </div>
-
-          <div class="campo">
-            <label for="senha">Senha</label>
-            <input
-              type="password"
-              id="senha"
-              name="senha"
-              placeholder="Digite sua senha"
-              required
-            />
-          </div>
-
-          <button type="submit">Entrar</button>
-
-          <p class="criar-conta">
-            Ainda não possui uma conta?
-            <a href="/frontnd/imagenscadastro.html">Criar conta</a>
-          </p>
-        </form>
-      </section>
-    </main>
-
-    <footer>
-      <div class="footer-conteudo">
-        <div class="footer-logo">
-          <h3>✈ AIR TRAVEL</h3>
-          <p>Sua viagem começa aqui.</p>
-        </div>
-
-        <div class="footer-links">
-          <a href="/frontnd/imagensindex.html">Início</a>
-          <a href="/frontnd/imagensdestinos.html">Destinos</a>
-          <a href="/frontnd/imagenscompra.html">Passagens</a>
-          <a href="#">Pacotes</a>
-        </div>
-
-        <div class="footer-contato">
-          <p>📧 kaue.c.pereiira@gmail.com</p>
-          <p>📱 (11) 98145-0011</p>
-        </div>
+    <header class="site-header">
+      <div class="container navbar">
+        <a class="brand" href="/frontend/index.html"
+          ><span class="brand-mark">✈</span>AirTravel</a
+        >
+        <nav class="nav-links">
+          <a href="/frontend/index.html">Início</a
+          ><a href="/destinos.html">Destinos</a
+          ><a href="/frontend/compra.html">Passagens</a>
+        </nav>
       </div>
-
-      <div class="footer-bottom">
-        <p>© 2026 Air Travel. Todos os direitos reservados.</p>
+    </header>
+    <main class="page-shell">
+      <div class="container">
+        <section class="panel form-panel">
+          <div class="kicker">Bem-vindo de volta</div>
+          <h1>Entrar na sua conta</h1>
+          <p class="intro">
+            Acesse sua conta para continuar planejando sua viagem.
+          </p>
+          <form class="form-stack" action="/login" method="post">
+            <div class="field">
+              <label for="email">E-mail</label
+              ><input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="Digite seu e-mail"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="senha">Senha</label
+              ><input
+                id="senha"
+                name="senha"
+                type="password"
+                placeholder="Digite sua senha"
+                required
+              />
+            </div>
+            <button class="btn btn-blue" type="submit">Entrar</button>
+          </form>
+          <p class="form-note">
+            Ainda não possui uma conta?
+            <a href="/frontend/cadastro.html">Criar conta</a>
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom">
+          © 2026 AirTravel. Todos os direitos reservados.
+        </div>
       </div>
     </footer>
   </body>

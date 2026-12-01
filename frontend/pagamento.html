@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="/frontend/style.css" />
+    <title>AirTravel | Pagamento</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container navbar">
+        <a class="brand" href="/frontend/index.html"
+          ><span class="brand-mark">✈</span>AirTravel</a
+        >
+        <nav class="nav-links">
+          <a href="/frontend/index.html">Início</a
+          ><a href="/destinos.html">Destinos</a
+          ><a href="/frontend/compra.html">Passagens</a>
+        </nav>
+      </div>
+    </header>
+    <main class="page-shell">
+      <div class="container">
+        <section class="panel form-panel">
+          <div class="kicker">Última etapa</div>
+          <h1>Pagamento</h1>
+          <p class="intro">
+            Revise a viagem selecionada e escolha como deseja continuar.
+          </p>
+          <div class="summary">
+            <div class="summary-item">
+              <small>Origem</small><strong>{{ voo.origem }}</strong>
+            </div>
+            <div class="summary-item">
+              <small>Destino</small><strong>{{ voo.destino }}</strong>
+            </div>
+            <div class="summary-item">
+              <small>Preço</small><strong>{{ voo.preco }}</strong>
+            </div>
+          </div>
+          <div class="alert">
+            A estrutura visual está pronta para receber a lógica de pagamento já
+            definida no seu projeto.
+          </div>
+          <p class="form-note">
+            <a href="/frontend/compra.html">Voltar para a busca</a>
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom">
+          © 2026 AirTravel. Todos os direitos reservados.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

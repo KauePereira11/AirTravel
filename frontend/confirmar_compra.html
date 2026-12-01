@@ -1,39 +1,72 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/frontnd/imagensstyle.css" />
-    <title>Confirmar compra - AirTravel</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="/frontend/style.css" />
+    <title>AirTravel | Confirmar compra</title>
   </head>
   <body>
-    <header>
-      <h1>✈ AIR TRAVEL | Sua viagem começa aqui!</h1>
-      <nav>
-        <a href="/frontnd/imagensindex.html">Início</a>
-        <a href="/frontnd/imagensdestinos.html">Destinos</a>
-        <a href="/frontnd/imagenscompra.html">Passagens</a>
-      </nav>
+    <header class="site-header">
+      <div class="container navbar">
+        <a class="brand" href="/frontend/index.html"
+          ><span class="brand-mark">✈</span>AirTravel</a
+        >
+        <nav class="nav-links">
+          <a href="/frontend/index.html">Início</a
+          ><a href="/destinos.html">Destinos</a
+          ><a href="/frontend/compra.html">Passagens</a>
+        </nav>
+      </div>
     </header>
-
-    <main>
-      <section class="resultados-voos">
-        <h2>Resumo da sua passagem</h2>
-
-        <div class="resumo-busca">
-          <p><strong>Companhia:</strong> {{ voo.companhia }}</p>
-          <p><strong>Origem:</strong> {{ voo.origem }}</p>
-          <p><strong>Destino:</strong> {{ voo.destino }}</p>
-          <p><strong>Horário:</strong> {{ voo.horario }}</p>
-          <p><strong>Ida:</strong> {{ voo.ida }}</p>
-          <p><strong>Volta:</strong> {{ voo.volta }}</p>
-          <p><strong>Classe:</strong> {{ voo.classe }}</p>
-          <p><strong>Passageiros:</strong> {{ voo.passageiros }}</p>
-          <p><strong>Preço:</strong> {{ voo.preco }}</p>
-        </div>
-
-        <a href="/frontnd/imagenscompra.html">Cancelar e voltar</a>
-      </section>
+    <main class="page-shell">
+      <div class="container">
+        <section class="panel detail-panel">
+          <div class="kicker">Revise seus dados</div>
+          <h1>Resumo da sua passagem</h1>
+          <div class="summary">
+            <div class="summary-item">
+              <small>Companhia</small><strong>{{ voo.companhia }}</strong>
+            </div>
+            <div class="summary-item">
+              <small>Origem</small><strong>{{ voo.origem }}</strong>
+            </div>
+            <div class="summary-item">
+              <small>Destino</small><strong>{{ voo.destino }}</strong>
+            </div>
+            <div class="summary-item">
+              <small>Ida</small><strong>{{ voo.ida }}</strong>
+            </div>
+            <div class="summary-item">
+              <small>Volta</small><strong>{{ voo.volta }}</strong>
+            </div>
+            <div class="summary-item">
+              <small>Passageiros</small><strong>{{ voo.passageiros }}</strong>
+            </div>
+            <div class="summary-item">
+              <small>Classe</small><strong>{{ voo.classe }}</strong>
+            </div>
+            <div class="summary-item">
+              <small>Horário</small><strong>{{ voo.horario }}</strong>
+            </div>
+            <div class="summary-item">
+              <small>Preço</small><strong>{{ voo.preco }}</strong>
+            </div>
+          </div>
+          <div class="alert">
+            Confira os dados antes de seguir para a próxima etapa.
+          </div>
+          <div class="detail-actions">
+            <a
+              class="btn btn-primary"
+              href="/pagamento.html?companhia={{ voo.companhia }}&origem={{ voo.origem }}&destino={{ voo.destino }}&preco={{ voo.preco }}&ida={{ voo.ida }}&volta={{ voo.volta }}&classe={{ voo.classe }}&passageiros={{ voo.passageiros }}&horario={{ voo.horario }}"
+              >Continuar para pagamento</a
+            ><a class="btn btn-ghost" href="/frontend/compra.html"
+              >Cancelar e voltar</a
+            >
+          </div>
+        </section>
+      </div>
     </main>
   </body>
 </html>

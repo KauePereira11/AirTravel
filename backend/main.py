@@ -6,7 +6,7 @@ from fastapi import FastAPI, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from backend.destinos import exibir_continentes, seleciona_continente, seleciona_pais
+from backend.destinos import exibir_continentes, seleciona_continente, seleciona_pais, lugares
 
 
 from backend.database import (
@@ -31,15 +31,49 @@ def login(email: str = Form(...), senha: str = Form(...)):
     return {"mensagem": "E-mail ou senha inválidos."}
 
 
-@app.get("/destinos.html")
+@app.get("/destino.html", response_class=HTMLResponse)
+def pagina_destino(request: Request, destino: str):
+    dados = lugares.get(destino)
+
+    if dados is None:
+        return HTMLResponse("Destino não encontrado", status_code=404)
+
+    texto = dados["Por que conhecer"]
+
+    descricao = texto.split("Pontos turísticos:")[0].strip()
+
+    atracoes = texto.split("Pontos turísticos:")[1].split("Curiosidade:")[0]
+
+    atracoes = [
+    linha.split("-", 1)[1].strip()
+    for linha in atracoes.splitlines()
+    if linha.strip() and linha.strip()[0].isdigit()
+]
+
+@app.get("/destinos.html", response_class=HTMLResponse)
 def pagina_destinos(request: Request):
     return templates.TemplateResponse(
-    request=request,
-    name="destinos.html",
-    context={
-        "continentes": exibir_continentes()
-    }
-)
+        request=request,
+        name="destinos.html",
+        context={
+            "continentes": exibir_continentes()
+        }
+    )
+
+    curiosidades = texto.split("Curiosidade:")[1].strip()
+
+    return templates.TemplateResponse(
+        request=request,
+        name="destino.html",
+        context={
+            "destino": {
+                "nome": destino,
+                "descricao": descricao,
+                "atracoes": atracoes,
+                "curiosidades": curiosidades,
+            }
+        }
+    )
 
 @app.get("/pagamento.html", response_class=HTMLResponse)
 def pagina_pagamento(request: Request):

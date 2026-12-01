@@ -1,70 +1,64 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <link rel="stylesheet" href="/frontnd/imagensstyle.css" />
-
-    <title>Air Travel - Destinos</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="/frontend/style.css" />
+    <title>AirTravel | Destinos</title>
   </head>
-
   <body>
-    <header>
-      <h1>✈ AIR TRAVEL | Sua viagem começa aqui!</h1>
-
-      <nav>
-        <a href="/frontnd/imagensindex.html">Início</a>
-        <a href="#">Passagens</a>
-        <a href="#">Pacotes</a>
-      </nav>
+    <header class="site-header">
+      <div class="container navbar">
+        <a class="brand" href="/frontend/index.html">
+          <span class="brand-mark">✈</span>AirTravel
+        </a>
+        <nav class="nav-links">
+          <a href="/frontend/index.html">Início</a>
+          <a href="/destinos.html">Destinos</a>
+          <a href="/frontend/compra.html">Passagens</a>
+          <a href="/frontend/login.html">Entrar</a>
+        </nav>
+      </div>
     </header>
 
-    <main>
-      <section class="secao-destinos">
-        <h2>Explore nossos destinos</h2>
-        <p>Escolha seu próximo destino e comece a planejar sua viagem!</p>
+    <main class="page-shell">
+      <div class="container">
+        <div class="page-title">
+          <div class="kicker">Descubra o mundo</div>
+          <h1>Explore nossos destinos</h1>
+          <p>Escolha um país e comece a planejar sua próxima viagem.</p>
+        </div>
 
-        <div class="grade-destinos">
-          {% for codigo, destino in destinos.items() %}
-          <a href="/destino.html?destino={{ codigo }}" class="card-destino">
-            <img
-              src="/frontnd/imagens{{ destino.imagem }}"
-              alt="{{ destino.nome }}"
-            />
+        <div class="destination-list">
+          {% for continente, paises in continentes.items() %} {% for pais in
+          paises %}
+          <a class="destination-card" href="/destino.html?destino={{ pais }}">
+            <div class="destination-art">
+              <img
+                src="/frontend/imagens_card/japão.jpg"
+                alt="Paisagem do Japão"
+              />
+              <strong>{{ pais }}</strong>
+            </div>
 
-            <div class="info-destino">
-              <h3>{{ destino.nome }}</h3>
-              <p>{{ destino.descricao }}</p>
-              <span>Conhecer destino →</span>
+            <div class="destination-info">
+              <p>
+                {{ continente }} · experiências, cultura e paisagens para
+                descobrir.
+              </p>
+              <span class="destination-link">Conhecer destino →</span>
             </div>
           </a>
-          {% endfor %}
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="footer-conteudo">
-        <div class="footer-logo">
-          <h3>✈ AIR TRAVEL</h3>
-          <p>Sua viagem começa aqui.</p>
-        </div>
-
-        <div class="footer-links">
-          <a href="/frontnd/imagensindex.html">Início</a>
-          <a href="#">Passagens</a>
-          <a href="#">Pacotes</a>
-        </div>
-
-        <div class="footer-contato">
-          <p>📧 kaue.c.pereiira@gmail.com</p>
-          <p>📱 (11)98145-0011</p>
+          {% endfor %} {% endfor %}
         </div>
       </div>
+    </main>
 
-      <div class="footer-bottom">
-        <p>© 2026 Air Travel. Todos os direitos reservados.</p>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom">
+          © 2026 AirTravel. Todos os direitos reservados.
+        </div>
       </div>
     </footer>
   </body>

@@ -1,206 +1,220 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
-    <title>Air Travel - Sua viagem começa aqui!</title>
+    <link rel="stylesheet" href="/frontend/style.css" />
+    <title>AirTravel | Sua próxima viagem começa aqui</title>
   </head>
-
   <body>
-    <header>
-      <h1>✈ AIR TRAVEL | Sua viagem começa aqui!</h1>
-
-      <nav>
-        <a href="#">Passagens</a>
-        <a href="#">Pacotes</a>
-        <a href="/frontnd/imagenslogin.html">Login</a>
-        <a href="/frontnd/imagenscadastro.html">Criar Conta</a>
-      </nav>
+    <header class="site-header">
+      <div class="container navbar">
+        <a class="brand" href="/frontend/index.html"
+          ><span class="brand-mark">✈</span>AirTravel</a
+        >
+        <nav class="nav-links" aria-label="Navegação principal">
+          <a href="/frontend/index.html">Início</a
+          ><a href="/destinos.html">Destinos</a
+          ><a href="/frontend/compra.html">Passagens</a
+          ><a href="/frontend/login.html">Entrar</a
+          ><a class="nav-cta" href="/frontend/cadastro.html">Criar conta</a>
+        </nav>
+      </div>
     </header>
-
     <main>
-      <section class="secao-destinos">
-        <div class="titulo-destinos">
-          <h2>Encontre sua viagem</h2>
-          <p>
-            Escolha seu próximo destino e comece a planejar sua próxima
-            aventura.
-          </p>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">Viaje com mais liberdade</span>
+            <h1>Sua próxima <span>viagem</span> começa aqui.</h1>
+            <p class="hero-copy">
+              Encontre destinos incríveis, compare opções e organize sua próxima
+              experiência com a praticidade da AirTravel.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="/frontend/compra.html"
+                >Buscar passagens</a
+              ><a class="btn btn-secondary" href="/destinos.html"
+                >Explorar destinos</a
+              >
+            </div>
+          </div>
+          <div class="search-card">
+            <h2>Encontre seu próximo voo</h2>
+            <p>Preencha os dados para consultar as opções disponíveis.</p>
+            <form action="/buscar-passagens" method="get" class="search-grid">
+              <div class="field">
+                <label for="origem">Origem</label
+                ><input
+                  id="origem"
+                  name="origem"
+                  placeholder="Cidade de origem"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="destino">Destino</label
+                ><input
+                  id="destino"
+                  name="destino"
+                  placeholder="Cidade de destino"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="data-ida">Data de ida</label
+                ><input id="data-ida" name="data-ida" type="date" required />
+              </div>
+              <div class="field">
+                <label for="data-volta">Data de volta</label
+                ><input id="data-volta" name="data-volta" type="date" />
+              </div>
+              <div class="field">
+                <label for="classe">Classe</label
+                ><select id="classe" name="classe">
+                  <option value="economica">Econômica</option>
+                  <option value="executiva">Executiva</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="passageiros">Passageiros</label
+                ><input
+                  id="passageiros"
+                  name="passageiros"
+                  type="number"
+                  min="1"
+                  max="9"
+                  value="1"
+                  required
+                />
+              </div>
+              <div class="field full">
+                <button class="btn btn-blue" type="submit">
+                  Pesquisar voos
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
-
-        <div class="destinos">
-          <article class="card-destino">
-            <h3>MIAMI</h3>
-
-            <img src="/frontend/imagens/miami.jpg" alt="Praia de Miami" />
-
-            <div class="info-voo">
-              <span>✈ Somente ida</span>
-              <span>💺 - Classe econômica</span>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="kicker">Destinos em destaque</div>
+              <h2>Inspire-se para a próxima aventura</h2>
+              <p>
+                Uma seleção de lugares para começar a planejar sua experiência.
+              </p>
             </div>
-
-            <p class="descricao">Praias, sol e muita diversão na Flórida.</p>
-
-            <div class="preco">
-              <span>A partir de</span>
-              <strong>R$ 7.850</strong>
+            <a class="btn btn-ghost" href="/destinos.html">Ver todos</a>
+          </div>
+          <div class="destination-grid">
+            <article class="destination-card">
+              <div class="destination-art"><strong>Miami</strong></div>
+              <div class="destination-info">
+                <p>Praias, sol e muita diversão nos Estados Unidos.</p>
+                <a class="destination-link" href="/destino.html?destino=Miami"
+                  >Ver detalhes →</a
+                >
+              </div>
+            </article>
+            <article class="destination-card">
+              <div class="destination-art alt-2"><strong>Paris</strong></div>
+              <div class="destination-info">
+                <p>Arte, gastronomia e o charme da cidade luz.</p>
+                <a class="destination-link" href="/destino.html?destino=França"
+                  >Ver detalhes →</a
+                >
+              </div>
+            </article>
+            <article class="destination-card">
+              <div class="destination-art alt-3">
+                <strong>Nova York</strong>
+              </div>
+              <div class="destination-info">
+                <p>Uma cidade vibrante, multicultural e inesquecível.</p>
+                <a class="destination-link" href="/destino.html?destino=EUA"
+                  >Ver detalhes →</a
+                >
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="kicker">Por que AirTravel?</div>
+              <h2>Planeje com confiança</h2>
+              <p>
+                Uma experiência simples e clara em todos os momentos da sua
+                jornada.
+              </p>
             </div>
-            <a href="/destino.html?destino=miami" class="botao-destino"
-              >Ver detalhes</a
-            >
-          </article>
-
-          <article class="card-destino">
-            <h3>PARIS</h3>
-
-            <img
-              src="/frontend/imagens/paris.jfif"
-              alt="Torre Eiffel em Paris"
-            />
-
-            <div class="info-voo">
-              <span>✈ Somente ida</span>
-              <span>💺 - Classe econômica</span>
-            </div>
-
-            <p class="descricao">
-              Conheça a Torre Eiffel e viva o charme da cidade luz.
-            </p>
-
-            <div class="preco">
-              <span>A partir de</span>
-              <strong>R$ 4.750</strong>
-            </div>
-
-            <a href="/destino.html?destino=paris" class="botao-destino"
-              >Ver detalhes</a
-            >
-          </article>
-
-          <article class="card-destino">
-            <h3>NEW YORK</h3>
-
-            <img
-              src="/frontend/imagens/Times Square.jpg"
-              alt="Times Square em Nova York"
-            />
-
-            <div class="info-voo">
-              <span>✈ Somente ida</span>
-              <span>💺 - Classe econômica</span>
-            </div>
-
-            <p class="descricao">
-              Descubra a Times Square e viva a energia de Nova York.
-            </p>
-
-            <div class="preco">
-              <span>A partir de</span>
-              <strong>R$ 4.999</strong>
-            </div>
-
-            <a href="/destino.html?destino=newyork" class="botao-destino"
-              >Ver detalhes</a
-            >
-          </article>
-
-          <article class="card-destino">
-            <h3>MADRID</h3>
-
-            <img src="/frontend/imagens/madrid.jpg" alt="Madrid, Espanha" />
-
-            <div class="info-voo">
-              <span>✈ Somente ida</span>
-              <span>💺 - Classe econômica</span>
-            </div>
-
-            <p class="descricao">
-              Conheça a cultura espanhola e os encantos de Madrid.
-            </p>
-
-            <div class="preco">
-              <span>A partir de</span>
-              <strong>R$ 5.400</strong>
-            </div>
-
-            <a href="/destino.html?destino=madrid" class="botao-destino"
-              >Ver detalhes</a
-            >
-          </article>
-
-          <article class="card-destino">
-            <h3>ROMA</h3>
-
-            <img
-              src="/frontend/imagens/coliseu-roma-italia-1.jpg"
-              alt="Coliseu em Roma"
-            />
-
-            <div class="info-voo">
-              <span>✈ Somente ida</span>
-              <span>💺 - Classe econômica</span>
-            </div>
-
-            <p class="descricao">
-              Explore o Coliseu e viva a história da cidade eterna.
-            </p>
-
-            <div class="preco">
-              <span>A partir de</span>
-              <strong>R$ 5.900</strong>
-            </div>
-
-            <a href="/destino.html?destino=roma" class="botao-destino"
-              >Ver detalhes</a
-            >
-          </article>
-
-          <article class="card-destino">
-            <h3>LONDRES</h3>
-
-            <img
-              src="/frontend/imagens/londres.jfif"
-              alt="Londres, Inglaterra"
-            />
-
-            <div class="info-voo">
-              <span>✈ Somente ida</span>
-              <span>💺 - Classe econômica</span>
-            </div>
-
-            <p class="descricao">
-              Descubra os pontos turísticos e a energia de Londres.
-            </p>
-
-            <div class="preco">
-              <span>A partir de</span>
-              <strong>R$ 4.900</strong>
-            </div>
-
-            <a href="/destino.html?destino=londres" class="botao-destino"
-              >Ver detalhes</a
-            >
-          </article>
+          </div>
+          <div class="benefits-grid">
+            <article class="benefit-card">
+              <div class="benefit-icon">⌕</div>
+              <h3>Busca prática</h3>
+              <p>
+                Consulte sua viagem em poucos passos, com informações
+                organizadas.
+              </p>
+            </article>
+            <article class="benefit-card">
+              <div class="benefit-icon">◆</div>
+              <h3>Destinos inspiradores</h3>
+              <p>
+                Descubra lugares e experiências para transformar seus planos.
+              </p>
+            </article>
+            <article class="benefit-card">
+              <div class="benefit-icon">✓</div>
+              <h3>Experiência segura</h3>
+              <p>
+                Fluxos claros para cadastro, login e confirmação da sua viagem.
+              </p>
+            </article>
+            <article class="benefit-card">
+              <div class="benefit-icon">↗</div>
+              <h3>Visual responsivo</h3>
+              <p>
+                Acesse a plataforma com conforto no computador, tablet ou
+                celular.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
     </main>
-
-    <footer>
-      <div class="footer-conteudo">
-        <div class="footer-logo">
-          <h3>✈ AIR TRAVEL</h3>
-          <p>Sua viagem começa aqui!</p>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h3>✈ AirTravel</h3>
+            <p>Sua próxima viagem começa aqui.</p>
+          </div>
+          <div>
+            <h3>Explorar</h3>
+            <div class="footer-links">
+              <a href="/destinos.html">Destinos</a
+              ><a href="/frontend/compra.html">Passagens</a
+              ><a href="/frontend/login.html">Login</a>
+            </div>
+          </div>
+          <div>
+            <h3>Contato</h3>
+            <p>
+              Use os canais definidos no projeto original para manter os dados
+              atuais.
+            </p>
+          </div>
         </div>
-
-        <div class="footer-contato">
-          <p>📧 kaue.c.pereiira@gmail.com</p>
-          <p>📞 (11) 98145-0011</p>
+        <div class="footer-bottom">
+          © 2026 AirTravel. Todos os direitos reservados.
         </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>© 2026 Air Travel. Todos os direitos reservados.</p>
       </div>
     </footer>
   </body>

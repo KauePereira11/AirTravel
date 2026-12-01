@@ -1,104 +1,93 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/frontnd/imagensstyle.css" />
-    <title>Criar Conta - AirTravel</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="/frontend/style.css" />
+    <title>AirTravel | Criar conta</title>
   </head>
   <body>
-    <header>
-      <h1>✈ AIR TRAVEL | Sua viagem começa aqui!</h1>
-      <nav>
-        <a href="/frontnd/imagensindex.html">Início</a>
-        <a href="/frontnd/imagensdestinos.html">Destinos</a>
-        <a href="/frontnd/imagenscompra.html">Passagens</a>
-        <a href="/frontnd/imagenslogin.html">Login</a>
-      </nav>
-    </header>
-
-    <main>
-      <section class="formulario-conta">
-        <h2>Criar sua conta</h2>
-        <p class="subtitulo">
-          Cadastre-se para começar a planejar sua próxima viagem.
-        </p>
-
-        <form action="/cadastro" method="post">
-          <label for="email">E-mail</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="seuemail@exemplo.com"
-            required
-          />
-
-          <label for="senha">Senha</label>
-          <input
-            type="password"
-            id="senha"
-            name="senha"
-            placeholder="Crie uma senha segura"
-            minlength="6"
-            required
-          />
-
-          <label for="cpf">CPF</label>
-          <input
-            type="text"
-            id="cpf"
-            name="cpf"
-            maxlength="11"
-            pattern="[0-9]{11}"
-            inputmode="numeric"
-            placeholder="Somente números"
-            required
-          />
-
-          <label for="telefone">Telefone</label>
-          <input
-            type="tel"
-            id="telefone"
-            name="telefone"
-            maxlength="11"
-            pattern="[0-9]{11}"
-            inputmode="numeric"
-            placeholder="DDD + número"
-            required
-          />
-
-          <button type="submit">Criar minha conta</button>
-        </form>
-
-        <a href="/frontnd/imagenslogin.html" class="link-conta">
-          Já tem uma conta? <strong>Fazer login</strong>
-        </a>
-      </section>
-    </main>
-
-    <footer>
-      <div class="footer-conteudo">
-        <div class="footer-logo">
-          <h3>✈ AIR TRAVEL</h3>
-          <p>Sua viagem começa aqui.</p>
-        </div>
-
-        <div class="footer-links">
-          <a href="/frontnd/imagensindex.html">Início</a>
-          <a href="/frontnd/imagensdestinos.html">Destinos</a>
-          <a href="/frontnd/imagenscompra.html">Passagens</a>
-          <a href="/frontnd/imagenslogin.html">Login</a>
-        </div>
-
-        <div class="footer-contato">
-          <p>📧 kaue.c.pereiira@gmail.com</p>
-          <p>📱 (11) 98145-0011</p>
-        </div>
+    <header class="site-header">
+      <div class="container navbar">
+        <a class="brand" href="/frontend/index.html"
+          ><span class="brand-mark">✈</span>AirTravel</a
+        >
+        <nav class="nav-links">
+          <a href="/frontend/index.html">Início</a
+          ><a href="/destinos.html">Destinos</a
+          ><a href="/frontend/login.html">Entrar</a>
+        </nav>
       </div>
-
-      <div class="footer-bottom">
-        <p>© 2026 Air Travel. Todos os direitos reservados.</p>
+    </header>
+    <main class="page-shell">
+      <div class="container">
+        <section class="panel form-panel">
+          <div class="kicker">Comece sua jornada</div>
+          <h1>Criar sua conta</h1>
+          <p class="intro">
+            Cadastre-se para planejar suas próximas experiências.
+          </p>
+          <form class="form-stack" action="/cadastro" method="post">
+            <div class="field">
+              <label for="email">E-mail</label
+              ><input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="seuemail@exemplo.com"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="senha">Senha</label
+              ><input
+                id="senha"
+                name="senha"
+                type="password"
+                minlength="6"
+                placeholder="Crie uma senha segura"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="cpf">CPF</label
+              ><input
+                id="cpf"
+                name="cpf"
+                maxlength="11"
+                pattern="[0-9]{11}"
+                inputmode="numeric"
+                placeholder="Somente números"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="telefone">Telefone</label
+              ><input
+                id="telefone"
+                name="telefone"
+                maxlength="11"
+                pattern="[0-9]{11}"
+                inputmode="numeric"
+                placeholder="DDD + número"
+                required
+              />
+            </div>
+            <button class="btn btn-primary" type="submit">
+              Criar minha conta
+            </button>
+          </form>
+          <p class="form-note">
+            Já possui uma conta? <a href="/frontend/login.html">Fazer login</a>
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom">
+          © 2026 AirTravel. Todos os direitos reservados.
+        </div>
       </div>
     </footer>
   </body>
