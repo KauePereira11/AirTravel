@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="stylesheet" href="/frontend/style.css" />
+    <link rel="stylesheet" href="/frontend/style.css?v=2" />
     <title>AirTravel | Login</title>
   </head>
   <body>
@@ -28,6 +28,14 @@
             Acesse sua conta para continuar planejando sua viagem.
           </p>
           <form class="form-stack" action="/login" method="post">
+            <div
+              id="mensagem-erro"
+              class="alert alert-erro"
+              role="alert"
+              hidden
+            >
+              E-mail ou senha incorretos. Tente novamente.
+            </div>
             <div class="field">
               <label for="email">E-mail</label
               ><input
@@ -64,5 +72,12 @@
         </div>
       </div>
     </footer>
+    <script>
+      const parametros = new URLSearchParams(window.location.search);
+
+      if (parametros.get("erro") === "1") {
+        document.getElementById("mensagem-erro").hidden = false;
+      }
+    </script>
   </body>
 </html>

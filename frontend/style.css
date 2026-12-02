@@ -752,3 +752,10 @@ p {
     width: 100%;
   }
 }
+
+.alert-erro {
+  color: #ffffff;
+  background: #d93025;
+  border: 1px solid #b3261e;
+  font-weight: 600;
+}
