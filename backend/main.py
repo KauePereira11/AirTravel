@@ -62,7 +62,15 @@ def cadastro(
             status_code=400
         )
 
-    cadastrar_usuario(email, senha, cpf, telefone)
+    cadastrado = cadastrar_usuario(email, senha, cpf, telefone)
+
+    if not cadastrado:
+        return HTMLResponse(
+            "<h2>Este e-mail já está cadastrado.</h2>"
+            '<a href="/frontend/login.html">Fazer login</a> | '
+            '<a href="/frontend/cadastro.html">Voltar</a>',
+            status_code=400
+        )
 
     return RedirectResponse(url="/frontend/login.html", status_code=303)
 
