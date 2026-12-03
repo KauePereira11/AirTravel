@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="stylesheet" href="/frontend/style.css" />
+    <link rel="stylesheet" href="/frontend/style.css?v=3" />
     <title>AirTravel | Pagamento</title>
   </head>
   <body>
@@ -25,25 +25,52 @@
           <div class="kicker">Última etapa</div>
           <h1>Pagamento</h1>
           <p class="intro">
-            Revise a viagem selecionada e escolha como deseja continuar.
+            Revise a viagem selecionada e escolha uma forma de pagamento
+            simulada.
           </p>
+          <div class="alert alert-demo" role="note">
+            <strong>Pagamento de demonstração:</strong> nenhuma cobrança será
+            feita e o AirTravel não pede nem guarda dados de cartão. Não digite
+            dados reais.
+          </div>
+          {% if erro %}
+          <div class="alert alert-erro" role="alert">{{ erro }}</div>
+          {% endif %}
           <div class="summary">
             <div class="summary-item">
-              <small>Origem</small><strong>{{ voo.origem }}</strong>
+              <small>Origem</small><strong>{{ busca.origem }}</strong>
             </div>
             <div class="summary-item">
-              <small>Destino</small><strong>{{ voo.destino }}</strong>
+              <small>Destino</small><strong>{{ busca.destino }}</strong>
             </div>
             <div class="summary-item">
-              <small>Preço</small><strong>{{ voo.preco }}</strong>
+              <small>Total</small><strong>{{ voo.preco_total }}</strong>
             </div>
           </div>
-          <div class="alert">
-            A estrutura visual está pronta para receber a lógica de pagamento já
-            definida no seu projeto.
-          </div>
+          <form class="form-stack" action="/pagamento" method="post">
+            {% for nome, valor in campos.items() %}
+            <input type="hidden" name="{{ nome }}" value="{{ valor }}" />
+            {% endfor %}
+            <fieldset class="opcoes-pagamento">
+              <legend>Forma de pagamento (simulada)</legend>
+              {% for chave, nome in formas.items() %}
+              <label class="opcao">
+                <input type="radio" name="forma_pagamento" value="{{ chave }}"{% if loop.first %} checked{% endif %} />
+                {{ nome }}
+              </label>
+              {% endfor %}
+            </fieldset>
+            <label class="opcao">
+              <input type="checkbox" name="aceite" value="sim" required />
+              Entendo que este é um pagamento de demonstração e que nenhuma
+              cobrança real será feita.
+            </label>
+            <button class="btn btn-primary" type="submit">
+              Simular pagamento · {{ voo.preco_total }}
+            </button>
+          </form>
           <p class="form-note">
-            <a href="/frontend/compra.html">Voltar para a busca</a>
+            <a href="/confirmar_compra.html?{{ consulta_voo }}">Voltar ao resumo</a>
           </p>
         </section>
       </div>

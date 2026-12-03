@@ -759,3 +759,209 @@ p {
   border: 1px solid #b3261e;
   font-weight: 600;
 }
+
+.field input[type="radio"],
+.field input[type="checkbox"] {
+  width: auto;
+  min-height: 0;
+  accent-color: var(--blue);
+}
+
+.field input:disabled {
+  color: var(--muted);
+  background: #eef2f7;
+  cursor: not-allowed;
+}
+
+.opcoes-linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+
+.opcoes-linha label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.alert-demo {
+  color: #8a4b00;
+  background: #fff4e5;
+  border: 1px solid #ffd7a3;
+}
+
+.container > .alert,
+.panel > .alert {
+  margin: 18px 0;
+}
+
+.resultado-nota {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.voo-lista {
+  display: grid;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.voo-card {
+  padding: clamp(18px, 3vw, 26px);
+}
+
+.voo-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.voo-etiqueta {
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #8a4b00;
+  background: #fff4e5;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.voo-trecho {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.voo-rotulo {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.voo-linha {
+  display: grid;
+  grid-template-columns: 1fr minmax(120px, 1.2fr) 1fr;
+  align-items: center;
+  gap: 14px;
+}
+
+.voo-ponto strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.4rem;
+  letter-spacing: -0.03em;
+}
+
+.voo-ponto span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.voo-ponto:last-child {
+  text-align: right;
+}
+
+.voo-meio {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.voo-meio small {
+  display: block;
+  font-weight: 600;
+}
+
+.voo-traco {
+  height: 2px;
+  margin: 6px 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--orange));
+}
+
+.voo-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.voo-preco small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.voo-preco strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.7rem;
+  letter-spacing: -0.04em;
+}
+
+.voo-preco span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.opcoes-pagamento {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.opcoes-pagamento legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.opcao {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fbfdff;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.opcao input {
+  margin-top: 3px;
+  accent-color: var(--blue);
+}
+
+@media (max-width: 640px) {
+  .voo-linha {
+    grid-template-columns: 1fr 0.9fr 1fr;
+    gap: 8px;
+  }
+
+  .voo-ponto strong {
+    font-size: 1.15rem;
+  }
+
+  .voo-rodape .btn {
+    width: 100%;
+  }
+}

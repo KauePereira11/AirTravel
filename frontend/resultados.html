@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="/frontend/style.css?v=3" />
+    <title>AirTravel | Voos encontrados</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container navbar">
+        <a class="brand" href="/frontend/index.html"
+          ><span class="brand-mark">✈</span>AirTravel</a
+        >
+        <nav class="nav-links">
+          <a href="/frontend/index.html">Início</a
+          ><a href="/destinos.html">Destinos</a
+          ><a href="/frontend/compra.html">Passagens</a>
+        </nav>
+      </div>
+    </header>
+    <main class="page-shell">
+      <div class="container">
+        {% if erro %}
+        <section class="panel form-panel">
+          <div class="kicker">Não foi possível continuar</div>
+          <h1>Ops!</h1>
+          <div class="alert alert-erro" role="alert">{{ erro }}</div>
+          <div class="detail-actions">
+            <a class="btn btn-blue" href="/frontend/compra.html">Voltar à busca</a>
+          </div>
+        </section>
+        {% else %}
+        {% set rotulo_passageiros = "passageiro" if busca.passageiros == 1 else "passageiros" %}
+        <div class="page-title">
+          <div class="kicker">Resultados da busca</div>
+          <h1>{{ busca.origem }} → {{ busca.destino }}</h1>
+          <p>
+            {{ busca.tipo_texto }} · ida em {{ busca.data_ida }}{% if busca.ida_e_volta %} · volta em {{ busca.data_volta }}{% endif %}
+            · {{ busca.passageiros }} {{ rotulo_passageiros }} · {{ busca.classe_texto }}
+          </p>
+        </div>
+        <div class="alert alert-demo" role="note">
+          <strong>Demonstração:</strong> os voos, horários e preços abaixo são
+          fictícios e foram gerados pelo AirTravel apenas para demonstração. Não
+          são ofertas reais e nenhuma passagem pode ser comprada de verdade.
+        </div>
+        <p class="resultado-nota">
+          {{ voos|length }} opções, do menor para o maior preço. Os valores são o
+          total para {{ busca.passageiros }} {{ rotulo_passageiros }}.
+        </p>
+        <div class="voo-lista">
+          {% for voo in voos %}
+          <article class="panel voo-card">
+            <div class="voo-topo">
+              <strong>Opção {{ loop.index }}</strong>
+              <span class="voo-etiqueta">Voo fictício · demonstração</span>
+            </div>
+            {% for trecho in voo.trechos %}
+            {% include "trecho_voo.html" %}
+            {% endfor %}
+            <div class="voo-rodape">
+              <div class="voo-preco">
+                <small>Total para {{ busca.passageiros }} {{ rotulo_passageiros }}</small>
+                <strong>{{ voo.preco_total }}</strong>
+                <span>{{ voo.preco_por_pessoa }} por pessoa{% if busca.ida_e_volta %} (ida e volta){% endif %}</span>
+              </div>
+              <a class="btn btn-primary" href="/confirmar_compra.html?{{ consulta }}&amp;voo={{ voo.id }}">Selecionar</a>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        <p class="form-note"><a href="/frontend/compra.html">Fazer uma nova busca</a></p>
+        {% endif %}
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom">
+          © 2026 AirTravel. Todos os direitos reservados.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

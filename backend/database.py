@@ -1,8 +1,11 @@
 import hashlib
 import hmac
+import json
 import os
+import secrets
 import shutil
 import sqlite3
+from datetime import datetime
 
 ITERACOES = 600000
 
@@ -185,3 +188,111 @@ def buscar_usuario(email, senha):
         return usuario
 
     return None
+
+
+def criar_tabela_compras():
+    conexao = conectar_banco()
+    cursor = conexao.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS compras (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            codigo TEXT NOT NULL UNIQUE,
+            origem TEXT NOT NULL,
+            destino TEXT NOT NULL,
+            tipo_viagem TEXT NOT NULL,
+            data_ida TEXT NOT NULL,
+            data_volta TEXT,
+            classe TEXT NOT NULL,
+            passageiros INTEGER NOT NULL,
+            preco_total_centavos INTEGER NOT NULL,
+            forma_pagamento TEXT NOT NULL,
+            status TEXT NOT NULL,
+            criada_em TEXT NOT NULL,
+            detalhes TEXT NOT NULL
+        )
+    """)
+
+    conexao.commit()
+    conexao.close()
+
+
+def registrar_compra(dados):
+    conexao = conectar_banco()
+    cursor = conexao.cursor()
+
+    codigo = None
+
+    for _ in range(5):
+        tentativa = "AT-" + secrets.token_hex(4).upper()
+
+        try:
+            cursor.execute("""
+                INSERT INTO compras (
+                    codigo, origem, destino, tipo_viagem, data_ida, data_volta,
+                    classe, passageiros, preco_total_centavos, forma_pagamento,
+                    status, criada_em, detalhes
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                tentativa,
+                dados["origem"],
+                dados["destino"],
+                dados["tipo_viagem"],
+                dados["data_ida"],
+                dados["data_volta"],
+                dados["classe"],
+                dados["passageiros"],
+                dados["preco_total_centavos"],
+                dados["forma_pagamento"],
+                "Confirmada (demonstração)",
+                datetime.now().isoformat(timespec="seconds"),
+                json.dumps(dados["voo"], ensure_ascii=False),
+            ))
+
+            conexao.commit()
+            codigo = tentativa
+            break
+
+        except sqlite3.IntegrityError:
+            conexao.rollback()
+
+    conexao.close()
+
+    return codigo
+
+
+def buscar_compra(codigo):
+    conexao = conectar_banco()
+    cursor = conexao.cursor()
+
+    cursor.execute("""
+        SELECT codigo, origem, destino, tipo_viagem, data_ida, data_volta,
+               classe, passageiros, preco_total_centavos, forma_pagamento,
+               status, criada_em, detalhes
+        FROM compras
+        WHERE codigo = ?
+    """, (codigo.strip().upper(),))
+
+    linha = cursor.fetchone()
+
+    conexao.close()
+
+    if linha is None:
+        return None
+
+    return {
+        "codigo": linha[0],
+        "origem": linha[1],
+        "destino": linha[2],
+        "tipo_viagem": linha[3],
+        "data_ida": linha[4],
+        "data_volta": linha[5],
+        "classe": linha[6],
+        "passageiros": linha[7],
+        "preco_total_centavos": linha[8],
+        "forma_pagamento": linha[9],
+        "status": linha[10],
+        "criada_em": linha[11],
+        "voo": json.loads(linha[12]),
+    }

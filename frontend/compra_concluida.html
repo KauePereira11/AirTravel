@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="/frontend/style.css?v=3" />
+    <title>AirTravel | Compra concluída</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container navbar">
+        <a class="brand" href="/frontend/index.html"
+          ><span class="brand-mark">✈</span>AirTravel</a
+        >
+        <nav class="nav-links">
+          <a href="/frontend/index.html">Início</a
+          ><a href="/destinos.html">Destinos</a
+          ><a href="/frontend/compra.html">Passagens</a>
+        </nav>
+      </div>
+    </header>
+    <main class="page-shell">
+      <div class="container">
+        <section class="panel detail-panel">
+          <div class="kicker">Compra de demonstração concluída</div>
+          <h1>Compra confirmada (demonstração)</h1>
+          <div class="alert alert-demo" role="note">
+            <strong>Atenção:</strong> esta é uma simulação. Nenhuma cobrança foi
+            feita e esta confirmação não é uma passagem válida para embarque.
+          </div>
+          <div class="summary">
+            <div class="summary-item">
+              <small>Código</small><strong>{{ compra.codigo }}</strong>
+            </div>
+            <div class="summary-item">
+              <small>Status</small><strong>{{ compra.status }}</strong>
+            </div>
+            <div class="summary-item">
+              <small>Data da compra</small><strong>{{ data_da_compra }}</strong>
+            </div>
+          </div>
+          <div class="summary">
+            <div class="summary-item">
+              <small>Tipo de viagem</small><strong>{{ tipo_texto }}</strong>
+            </div>
+            <div class="summary-item">
+              <small>Classe</small><strong>{{ classe_texto }}</strong>
+            </div>
+            <div class="summary-item">
+              <small>Passageiros</small><strong>{{ compra.passageiros }}</strong>
+            </div>
+          </div>
+          {% for trecho in voo.trechos %}
+          {% include "trecho_voo.html" %}
+          {% endfor %}
+          <div class="summary">
+            <div class="summary-item">
+              <small>Forma de pagamento</small><strong>{{ compra.forma_pagamento }}</strong>
+            </div>
+            <div class="summary-item">
+              <small>Preço por pessoa</small><strong>{{ voo.preco_por_pessoa }}</strong>
+            </div>
+            <div class="summary-item">
+              <small>Total (simulado)</small><strong>{{ total }}</strong>
+            </div>
+          </div>
+          <div class="detail-actions">
+            <a class="btn btn-primary" href="/frontend/index.html">Voltar ao início</a>
+            <a class="btn btn-ghost" href="/destinos.html">Ver destinos</a>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom">
+          © 2026 AirTravel. Todos os direitos reservados.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

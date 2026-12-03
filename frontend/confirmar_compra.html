@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="stylesheet" href="/frontend/style.css" />
+    <link rel="stylesheet" href="/frontend/style.css?v=3" />
     <title>AirTravel | Confirmar compra</title>
   </head>
   <body>
@@ -24,49 +24,52 @@
         <section class="panel detail-panel">
           <div class="kicker">Revise seus dados</div>
           <h1>Resumo da sua passagem</h1>
+          <div class="alert alert-demo" role="note">
+            <strong>Demonstração:</strong> este voo e este preço são fictícios.
+            Nenhuma passagem real será emitida.
+          </div>
           <div class="summary">
             <div class="summary-item">
-              <small>Companhia</small><strong>{{ voo.companhia }}</strong>
+              <small>Tipo de viagem</small><strong>{{ busca.tipo_texto }}</strong>
             </div>
             <div class="summary-item">
-              <small>Origem</small><strong>{{ voo.origem }}</strong>
+              <small>Classe</small><strong>{{ busca.classe_texto }}</strong>
             </div>
             <div class="summary-item">
-              <small>Destino</small><strong>{{ voo.destino }}</strong>
+              <small>Companhia</small><strong>{{ voo.companhias }}</strong>
+            </div>
+          </div>
+          {% for trecho in voo.trechos %}
+          {% include "trecho_voo.html" %}
+          {% endfor %}
+          <div class="summary">
+            <div class="summary-item">
+              <small>Preço por pessoa</small><strong>{{ voo.preco_por_pessoa }}</strong>
             </div>
             <div class="summary-item">
-              <small>Ida</small><strong>{{ voo.ida }}</strong>
+              <small>Passageiros</small><strong>{{ busca.passageiros }}</strong>
             </div>
             <div class="summary-item">
-              <small>Volta</small><strong>{{ voo.volta }}</strong>
-            </div>
-            <div class="summary-item">
-              <small>Passageiros</small><strong>{{ voo.passageiros }}</strong>
-            </div>
-            <div class="summary-item">
-              <small>Classe</small><strong>{{ voo.classe }}</strong>
-            </div>
-            <div class="summary-item">
-              <small>Horário</small><strong>{{ voo.horario }}</strong>
-            </div>
-            <div class="summary-item">
-              <small>Preço</small><strong>{{ voo.preco }}</strong>
+              <small>Total</small><strong>{{ voo.preco_total }}</strong>
             </div>
           </div>
           <div class="alert">
             Confira os dados antes de seguir para a próxima etapa.
           </div>
           <div class="detail-actions">
-            <a
-              class="btn btn-primary"
-              href="/pagamento.html?companhia={{ voo.companhia }}&origem={{ voo.origem }}&destino={{ voo.destino }}&preco={{ voo.preco }}&ida={{ voo.ida }}&volta={{ voo.volta }}&classe={{ voo.classe }}&passageiros={{ voo.passageiros }}&horario={{ voo.horario }}"
-              >Continuar para pagamento</a
-            ><a class="btn btn-ghost" href="/frontend/compra.html"
-              >Cancelar e voltar</a
-            >
+            <a class="btn btn-primary" href="/pagamento.html?{{ consulta_voo }}">Continuar para pagamento</a>
+            <a class="btn btn-ghost" href="/buscar-passagens?{{ consulta }}">Escolher outro voo</a>
+            <a class="btn btn-ghost" href="/frontend/compra.html">Cancelar e voltar</a>
           </div>
         </section>
       </div>
     </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom">
+          © 2026 AirTravel. Todos os direitos reservados.
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

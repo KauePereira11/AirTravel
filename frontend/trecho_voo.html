@@ -1,0 +1,20 @@
+<div class="voo-trecho">
+  <div class="voo-rotulo">
+    {{ trecho.rotulo }} · {{ trecho.data }} · {{ trecho.companhia }} {{ trecho.numero }}
+  </div>
+  <div class="voo-linha">
+    <div class="voo-ponto">
+      <strong>{{ trecho.saida }}</strong>
+      <span>{{ trecho.origem }}</span>
+    </div>
+    <div class="voo-meio">
+      {{ trecho.duracao }}
+      <div class="voo-traco"></div>
+      <small>{{ trecho.escalas }}</small>
+    </div>
+    <div class="voo-ponto">
+      <strong>{{ trecho.chegada }}{% if trecho.dias_a_mais %} <sup>+{{ trecho.dias_a_mais }}</sup>{% endif %}</strong>
+      <span>{{ trecho.destino }}</span>
+    </div>
+  </div>
+</div>

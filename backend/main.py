@@ -1,4 +1,4 @@
-from html import escape
+from datetime import datetime
 
 from fastapi import FastAPI, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
@@ -8,8 +8,22 @@ from fastapi.templating import Jinja2Templates
 from backend.destinos import exibir_continentes, lugares
 from backend.database import (
     criar_tabela_usuarios,
+    criar_tabela_compras,
     cadastrar_usuario,
-    buscar_usuario
+    buscar_usuario,
+    registrar_compra,
+    buscar_compra
+)
+from backend.voos import (
+    CLASSES,
+    TIPOS_DE_VIAGEM,
+    campos_da_busca,
+    descrever_busca,
+    escolher_voo,
+    formatar_preco,
+    gerar_voos,
+    montar_consulta,
+    validar_busca
 )
 
 app = FastAPI()
@@ -18,6 +32,7 @@ app.mount("/frontend", StaticFiles(directory="frontend"), name="frontend")
 templates = Jinja2Templates(directory="frontend")
 
 criar_tabela_usuarios()
+criar_tabela_compras()
 
 
 @app.get("/")
@@ -131,65 +146,181 @@ def pagina_destino(request: Request, destino: str = ""):
     )
 
 
-@app.get("/pagamento.html", response_class=HTMLResponse)
-def pagina_pagamento(request: Request):
-    dados_voo = {
-        "companhia": request.query_params.get("companhia", ""),
-        "origem": request.query_params.get("origem", ""),
-        "destino": request.query_params.get("destino", ""),
-        "preco": request.query_params.get("preco", ""),
-        "ida": request.query_params.get("ida", ""),
-        "volta": request.query_params.get("volta", ""),
-        "classe": request.query_params.get("classe", ""),
-        "passageiros": request.query_params.get("passageiros", ""),
-        "horario": request.query_params.get("horario", "")
-    }
+FORMAS_DE_PAGAMENTO = {
+    "cartao": "Cartão de crédito (simulado)",
+    "pix": "Pix (simulado)",
+    "boleto": "Boleto (simulado)"
+}
 
+
+def mostrar_erro(request, mensagem, status_code=400):
+    return templates.TemplateResponse(
+        request=request,
+        name="resultados.html",
+        context={"erro": mensagem, "busca": None, "voos": [], "consulta": ""},
+        status_code=status_code
+    )
+
+
+def carregar_voo_escolhido(parametros):
+    busca, erro = validar_busca(parametros)
+
+    if erro:
+        return None, None, erro
+
+    voo = escolher_voo(busca, parametros.get("voo", ""))
+
+    if voo is None:
+        return None, None, "Voo não encontrado. Faça a busca novamente."
+
+    return busca, voo, None
+
+
+def mostrar_pagamento(request, busca, voo, erro=None, status_code=200):
     return templates.TemplateResponse(
         request=request,
         name="pagamento.html",
-        context={"voo": dados_voo}
+        context={
+            "busca": descrever_busca(busca),
+            "voo": voo,
+            "campos": campos_da_busca(busca, voo["id"]),
+            "consulta_voo": montar_consulta(busca, voo["id"]),
+            "formas": FORMAS_DE_PAGAMENTO,
+            "erro": erro
+        },
+        status_code=status_code
     )
 
 
 @app.get("/buscar-passagens", response_class=HTMLResponse)
 def buscar_passagens(request: Request):
-    origem = escape(request.query_params.get("origem", "").strip())
-    destino = escape(request.query_params.get("destino", "").strip())
-    data_ida = escape(request.query_params.get("data-ida", ""))
-    data_volta = escape(request.query_params.get("data-volta", ""))
-    classe = escape(request.query_params.get("classe", "economica"))
-    passageiros = escape(request.query_params.get("passageiros", "1"))
+    busca, erro = validar_busca(request.query_params)
 
-    if not origem or not destino:
-        return HTMLResponse(
-            "<h2>Preencha a origem e o destino.</h2>"
-            '<a href="/frontnd/imagenscompra.html">Voltar</a>',
-            status_code=400
+    if erro:
+        return mostrar_erro(request, erro)
+
+    return templates.TemplateResponse(
+        request=request,
+        name="resultados.html",
+        context={
+            "erro": None,
+            "busca": descrever_busca(busca),
+            "voos": gerar_voos(busca),
+            "consulta": montar_consulta(busca)
+        }
+    )
+
+
+@app.get("/confirmar_compra.html", response_class=HTMLResponse)
+def pagina_confirmar_compra(request: Request):
+    busca, voo, erro = carregar_voo_escolhido(request.query_params)
+
+    if erro:
+        return mostrar_erro(request, erro)
+
+    return templates.TemplateResponse(
+        request=request,
+        name="confirmar_compra.html",
+        context={
+            "busca": descrever_busca(busca),
+            "voo": voo,
+            "consulta": montar_consulta(busca),
+            "consulta_voo": montar_consulta(busca, voo["id"])
+        }
+    )
+
+
+@app.get("/pagamento.html", response_class=HTMLResponse)
+def pagina_pagamento(request: Request):
+    busca, voo, erro = carregar_voo_escolhido(request.query_params)
+
+    if erro:
+        return mostrar_erro(request, erro)
+
+    return mostrar_pagamento(request, busca, voo)
+
+
+@app.post("/pagamento")
+def finalizar_pagamento(
+    request: Request,
+    origem: str = Form(""),
+    destino: str = Form(""),
+    data_ida: str = Form("", alias="data-ida"),
+    data_volta: str = Form("", alias="data-volta"),
+    classe: str = Form(""),
+    passageiros: str = Form(""),
+    tipo_viagem: str = Form("", alias="tipo-viagem"),
+    voo: str = Form(""),
+    forma_pagamento: str = Form(""),
+    aceite: str = Form("")
+):
+    parametros = {
+        "origem": origem,
+        "destino": destino,
+        "data-ida": data_ida,
+        "data-volta": data_volta,
+        "classe": classe,
+        "passageiros": passageiros,
+        "tipo-viagem": tipo_viagem,
+        "voo": voo
+    }
+
+    busca, voo_escolhido, erro = carregar_voo_escolhido(parametros)
+
+    if erro:
+        return mostrar_erro(request, erro)
+
+    if forma_pagamento not in FORMAS_DE_PAGAMENTO:
+        return mostrar_pagamento(
+            request, busca, voo_escolhido,
+            "Escolha uma forma de pagamento.", 400
         )
 
-    return f"""
-    <!DOCTYPE html>
-    <html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8">
-        <title>Voos encontrados - AirTravel</title>
-    </head>
-    <body>
-        <h1>Voos encontrados</h1>
-        <p>Origem: {origem}</p>
-        <p>Destino: {destino}</p>
-        <p>Data de ida: {data_ida or "Não informada"}</p>
-        <p>Data de volta: {data_volta or "Não informada"}</p>
-        <p>Classe: {classe}</p>
-        <p>Passageiros: {passageiros}</p>
+    if aceite != "sim":
+        return mostrar_pagamento(
+            request, busca, voo_escolhido,
+            "Confirme que você entende que este pagamento é apenas uma demonstração.", 400
+        )
 
-        <h2>Opções de voos</h2>
-        <p>AirTravel Express — 08:00 — R$ 850,00</p>
-        <p>Voo Nacional — 13:30 — R$ 1.120,00</p>
-        <p>Conexão Aérea — 19:15 — R$ 980,00</p>
-    
-        <a href="/frontnd/imagenscompra.html">Voltar à busca</a>
-    </body>
-    </html>
-    """
+    codigo = registrar_compra({
+        "origem": busca["origem"],
+        "destino": busca["destino"],
+        "tipo_viagem": busca["tipo_viagem"],
+        "data_ida": busca["data_ida"].isoformat(),
+        "data_volta": busca["data_volta"].isoformat() if busca["data_volta"] else None,
+        "classe": busca["classe"],
+        "passageiros": busca["passageiros"],
+        "preco_total_centavos": voo_escolhido["preco_total_centavos"],
+        "forma_pagamento": FORMAS_DE_PAGAMENTO[forma_pagamento],
+        "voo": voo_escolhido
+    })
+
+    if codigo is None:
+        return mostrar_erro(
+            request, "Não foi possível registrar a compra. Tente novamente.", 500
+        )
+
+    return RedirectResponse(
+        url=f"/compra_concluida.html?codigo={codigo}", status_code=303
+    )
+
+
+@app.get("/compra_concluida.html", response_class=HTMLResponse)
+def pagina_compra_concluida(request: Request, codigo: str = ""):
+    compra = buscar_compra(codigo)
+
+    if compra is None:
+        return mostrar_erro(request, "Compra não encontrada.", 404)
+
+    return templates.TemplateResponse(
+        request=request,
+        name="compra_concluida.html",
+        context={
+            "compra": compra,
+            "voo": compra["voo"],
+            "total": formatar_preco(compra["preco_total_centavos"]),
+            "tipo_texto": TIPOS_DE_VIAGEM[compra["tipo_viagem"]],
+            "classe_texto": CLASSES[compra["classe"]],
+            "data_da_compra": datetime.fromisoformat(compra["criada_em"]).strftime("%d/%m/%Y %H:%M")
+        }
+    )
